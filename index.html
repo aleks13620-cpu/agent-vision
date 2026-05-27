@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Агенты — Активация базы кадрового агентства</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0b0f;
+  --surface: #12131a;
+  --surface2: #1a1c26;
+  --border: #2a2d3a;
+  --text: #e8e9ed;
+  --text-dim: #8b8fa3;
+  --accent: #6c5ce7;
+  --accent-glow: rgba(108,92,231,0.3);
+  --green: #00d2a0;
+  --green-glow: rgba(0,210,160,0.25);
+  --orange: #ffa348;
+  --orange-glow: rgba(255,163,72,0.2);
+  --pink: #ff6b9d;
+  --pink-glow: rgba(255,107,157,0.2);
+  --blue: #4fc3f7;
+  --blue-glow: rgba(79,195,247,0.2);
+  --radius: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Onest', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* === HERO === */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease-out;
+  letter-spacing: 0.5px;
+}
+.hero-badge .dot {
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+@keyframes blink {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeUp 0.8s ease-out 0.15s both;
+  position: relative;
+}
+.hero h1 span {
+  background: linear-gradient(135deg, var(--accent), var(--pink), var(--orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--text-dim);
+  max-width: 640px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s ease-out 0.3s both;
+  font-weight: 300;
+}
+
+.hero-stats {
+  display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 0.8s ease-out 0.45s both;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat .num {
+  font-size: 42px; font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+.hero-stat .num.c1 { color: var(--green); }
+.hero-stat .num.c2 { color: var(--accent); }
+.hero-stat .num.c3 { color: var(--orange); }
+.hero-stat .label {
+  font-size: 13px; color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  animation: bounce 2s infinite;
+  color: var(--text-dim);
+  font-size: 13px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-hint svg { opacity: 0.5; }
+@keyframes bounce {
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(8px); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* === SECTIONS === */
+section {
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.section-desc {
+  color: var(--text-dim);
+  font-size: 17px;
+  max-width: 600px;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+/* === PROBLEM === */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.problem-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: transform 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.problem-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink);
+}
+.problem-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--orange));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.problem-card:hover::before { opacity: 1; }
+.problem-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.problem-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.problem-card p {
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* === FLOW DIAGRAM === */
+.flow-container {
+  position: relative;
+  padding: 40px 0;
+}
+
+.flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.flow-node {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  text-align: center;
+  min-width: 180px;
+  position: relative;
+  transition: all 0.3s;
+  cursor: default;
+}
+.flow-node:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+.flow-node.source {
+  border-color: var(--orange);
+  background: linear-gradient(135deg, var(--surface), rgba(255,163,72,0.08));
+}
+.flow-node.agent {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, var(--surface), rgba(108,92,231,0.1));
+  min-width: 220px;
+}
+.flow-node.agent .flow-node-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.flow-node.channel {
+  border-color: var(--green);
+  background: linear-gradient(135deg, var(--surface), rgba(0,210,160,0.08));
+}
+.flow-node.result {
+  border-color: var(--pink);
+  background: linear-gradient(135deg, var(--surface), rgba(255,107,157,0.08));
+}
+
+.flow-node-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.flow-node-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.flow-arrow {
+  color: var(--text-dim);
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.flow-arrow-down {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 28px;
+  margin: 8px 0;
+  animation: arrowPulse 2s infinite;
+}
+@keyframes arrowPulse {
+  0%,100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* === AGENTS DETAIL === */
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.agent-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.agent-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  transform: translateY(-4px);
+}
+.agent-card .tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+.agent-card .tag.t-green { background: rgba(0,210,160,0.15); color: var(--green); }
+.agent-card .tag.t-accent { background: rgba(108,92,231,0.15); color: var(--accent); }
+.agent-card .tag.t-orange { background: rgba(255,163,72,0.15); color: var(--orange); }
+.agent-card .tag.t-pink { background: rgba(255,107,157,0.15); color: var(--pink); }
+.agent-card .tag.t-blue { background: rgba(79,195,247,0.15); color: var(--blue); }
+
+.agent-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.agent-card .desc {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.agent-card ul {
+  list-style: none;
+  padding: 0;
+}
+.agent-card ul li {
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.agent-card ul li::before {
+  content: '→';
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* === TOUCHPOINTS === */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--green), var(--orange), var(--pink));
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 36px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.3s;
+}
+.timeline-item:hover {
+  border-color: var(--accent);
+  transform: translateX(8px);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 24px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+}
+.timeline-item .day {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.timeline-item h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.timeline-item p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* === METRICS === */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.metric-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+}
+.metric-card .big {
+  font-size: 44px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+.metric-card .big.g { color: var(--green); }
+.metric-card .big.a { color: var(--accent); }
+.metric-card .big.o { color: var(--orange); }
+.metric-card .big.p { color: var(--pink); }
+.metric-card .metric-label {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+.metric-card .metric-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+/* === INTERACTIVE DEMO === */
+.demo-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 32px;
+  overflow: hidden;
+}
+.demo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.demo-header h3 { font-size: 18px; font-weight: 600; }
+.demo-tabs {
+  display: flex; gap: 8px;
+}
+.demo-tab {
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-family: 'Onest', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.demo-tab:hover, .demo-tab.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.demo-feed {
+  max-height: 400px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.demo-msg {
+  display: flex; gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  animation: slideIn 0.4s ease-out;
+}
+@keyframes slideIn {
+  from { opacity:0; transform: translateX(-16px); }
+  to { opacity:1; transform: translateX(0); }
+}
+.demo-msg:last-child { border-bottom: none; }
+.demo-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.demo-avatar.bot { background: rgba(108,92,231,0.2); }
+.demo-avatar.client { background: rgba(0,210,160,0.2); }
+.demo-avatar.worker { background: rgba(255,163,72,0.2); }
+.demo-msg-content {
+  flex: 1;
+}
+.demo-msg-name {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.demo-msg-name .time {
+  font-weight: 400;
+  color: var(--text-dim);
+  font-size: 11px;
+  margin-left: 8px;
+}
+.demo-msg-text {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.demo-msg-text .highlight {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Onest', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.demo-btn:hover {
+  background: #7c6df7;
+  transform: scale(1.03);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+.demo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* === CTA === */
+.cta-section {
+  text-align: center;
+  padding: 100px 24px;
+  position: relative;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-section h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  margin-bottom: 16px;
+  position: relative;
+}
+.cta-section p {
+  color: var(--text-dim);
+  font-size: 18px;
+  margin-bottom: 40px;
+  position: relative;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: white;
+  border: none;
+  border-radius: 100px;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Onest', sans-serif;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+}
+.cta-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 40px rgba(108,92,231,0.4);
+}
+
+/* === NAV DOTS === */
+.nav-dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 100;
+}
+.nav-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+.nav-dot.active {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transform: scale(1.3);
+}
+
+/* === ANIM ON SCROLL === */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* iOS Safari fallback — если по какой-то причине IntersectionObserver не сработал,
+   через 1.5s принудительно показываем весь контент */
+html.force-visible .reveal {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+/* noscript fallback */
+.no-js .reveal { opacity: 1; transform: none; }
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+  .hero-stats { gap: 24px; }
+  .hero-stat .num { font-size: 32px; }
+  .flow-row { flex-direction: column; gap: 8px; }
+  .flow-arrow { transform: rotate(90deg); }
+  .nav-dots { display: none; }
+  section { padding: 60px 16px; }
+  .timeline { padding-left: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" id="navDots">
+  <button class="nav-dot active" data-section="hero" title="Начало"></button>
+  <button class="nav-dot" data-section="problem" title="Проблема"></button>
+  <button class="nav-dot" data-section="flow" title="Схема"></button>
+  <button class="nav-dot" data-section="agents" title="Агенты"></button>
+  <button class="nav-dot" data-section="touchpoints" title="Касания"></button>
+  <button class="nav-dot" data-section="demo" title="Демо"></button>
+  <button class="nav-dot" data-section="metrics" title="Результат"></button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-badge"><span class="dot"></span> AI-автоматизация кадрового агентства</div>
+  <h1>Ваша база начнёт<br><span>работать на вас</span></h1>
+  <p>Интеллектуальные AI-агенты активируют 6 000+ контактов, сметчивают соискателей с клиентами и превращают спящую базу в поток заявок</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num c1" id="counter1">0</div><div class="label">Клиентов в базе</div></div>
+    <div class="hero-stat"><div class="num c2" id="counter2">0</div><div class="label">Соискателей</div></div>
+    <div class="hero-stat"><div class="num c3" id="counter3">0</div><div class="label">Активных задач</div></div>
+  </div>
+  <div class="scroll-hint">
+    <span>Листайте вниз</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="reveal">
+    <div class="section-label">Проблема</div>
+    <div class="section-title">Почему база «спит»</div>
+    <div class="section-desc">Сейчас большая часть контактов не получает никаких касаний — и теряет интерес</div>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="problem-icon">📊</div>
+      <h3>Всё в Excel</h3>
+      <p>Данные разрозненные, нет автоматического поиска совпадений между клиентами и соискателями. Ручной подбор — медленно и с ошибками.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">😴</div>
+      <h3>База остывает</h3>
+      <p>Без регулярных касаний клиенты и соискатели забывают о вас. Конкуренты перехватывают запросы.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">🤹</div>
+      <h3>Всё вручную</h3>
+      <p>Менеджер физически не может обрабатывать 6 000 контактов. Фокус на горячих, остальные — без внимания.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">🔍</div>
+      <h3>Нет сегментации</h3>
+      <p>Няни, сиделки, помощницы — все в одной куче. Нет персонализированных предложений по категориям.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="reveal">
+    <div class="section-label">Архитектура</div>
+    <div class="section-title">Как работает система</div>
+    <div class="section-desc">От таблиц — к интеллектуальному конвейеру сматчивания и активации</div>
+  </div>
+
+  <div class="flow-container reveal">
+    <!-- Row 1: Sources -->
+    <div class="flow-row">
+      <div class="flow-node source">
+        <div class="flow-node-title">📁 Excel / CRM</div>
+        <div class="flow-node-sub">База клиентов и соискателей</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" style="border-color: var(--blue);">
+        <div class="flow-node-title">🔄 Импорт + Очистка</div>
+        <div class="flow-node-sub">Дедупликация, нормализация</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node" style="border-color: var(--blue);">
+        <div class="flow-node-title">🏷️ Сегментация</div>
+        <div class="flow-node-sub">Няни · Сиделки · Помощницы</div>
+      </div>
+    </div>
+
+    <div class="flow-arrow-down">⬇</div>
+
+    <!-- Row 2: AI Core -->
+    <div class="flow-row">
+      <div class="flow-node agent">
+        <div class="flow-node-icon">🤖</div>
+        <div class="flow-node-title">AI-Агент Матчинг</div>
+        <div class="flow-node-sub">Подбирает пары клиент ↔ соискатель</div>
+      </div>
+      <div class="flow-arrow">⇄</div>
+      <div class="flow-node agent">
+        <div class="flow-node-icon">💬</div>
+        <div class="flow-node-title">AI-Агент Коммуникация</div>
+        <div class="flow-node-sub">Персональные сообщения и предложения</div>
+      </div>
+      <div class="flow-arrow">⇄</div>
+      <div class="flow-node agent">
+        <div class="flow-node-icon">📈</div>
+        <div class="flow-node-title">AI-Агент Аналитика</div>
+        <div class="flow-node-sub">Отслеживает отклики, оптимизирует</div>
+      </div>
+    </div>
+
+    <div class="flow-arrow-down">⬇</div>
+
+    <!-- Row 3: Channels -->
+    <div class="flow-row">
+      <div class="flow-node channel">
+        <div class="flow-node-title">📱 WhatsApp</div>
+        <div class="flow-node-sub">Персональные рассылки</div>
+      </div>
+      <div class="flow-node channel">
+        <div class="flow-node-title">✈️ Telegram</div>
+        <div class="flow-node-sub">Бот + канал</div>
+      </div>
+      <div class="flow-node channel">
+        <div class="flow-node-title">📧 Email</div>
+        <div class="flow-node-sub">Дайджесты и подборки</div>
+      </div>
+      <div class="flow-node channel">
+        <div class="flow-node-title">📞 Автообзвон</div>
+        <div class="flow-node-sub">Голосовой бот</div>
+      </div>
+    </div>
+
+    <div class="flow-arrow-down">⬇</div>
+
+    <!-- Row 4: Results -->
+    <div class="flow-row">
+      <div class="flow-node result">
+        <div class="flow-node-title">🎯 Целевое действие</div>
+        <div class="flow-node-sub">Клиент оставляет заявку / соискатель откликается</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node result">
+        <div class="flow-node-title">🤝 Сделка</div>
+        <div class="flow-node-sub">Менеджер подключается к тёплому лиду</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS DETAIL -->
+<section id="agents">
+  <div class="reveal">
+    <div class="section-label">AI-Агенты</div>
+    <div class="section-title">Что делает каждый агент</div>
+    <div class="section-desc">Три специализированных агента работают синхронно, закрывая полный цикл активации</div>
+  </div>
+
+  <div class="agents-grid">
+    <div class="agent-card reveal">
+      <div class="tag t-green">Матчинг</div>
+      <h3>🤖 Агент Подбора</h3>
+      <div class="desc">Анализирует требования клиента и профили соискателей, находит лучшие пары с учётом района, опыта, графика и специализации</div>
+      <ul>
+        <li>Парсит Excel / CRM, строит профили</li>
+        <li>Скоринг совпадения по 12+ параметрам</li>
+        <li>Формирует ТОП-3 кандидата для клиента</li>
+        <li>Учитывает историю взаимодействий</li>
+        <li>Обновляет статусы занятости в реальном времени</li>
+      </ul>
+    </div>
+
+    <div class="agent-card reveal">
+      <div class="tag t-accent">Коммуникация</div>
+      <h3>💬 Агент Касаний</h3>
+      <div class="desc">Генерирует персонализированные сообщения для каждого контакта, подбирает время и канал отправки</div>
+      <ul>
+        <li>Персональные подборки вакансий / кандидатов</li>
+        <li>Поздравления, знаки внимания (день рождения и т.д.)</li>
+        <li>Напоминания о незакрытых запросах</li>
+        <li>A/B тесты шаблонов сообщений</li>
+        <li>Мультиканальность: WA + TG + Email</li>
+      </ul>
+    </div>
+
+    <div class="agent-card reveal">
+      <div class="tag t-orange">Аналитика</div>
+      <h3>📈 Агент Оптимизации</h3>
+      <div class="desc">Отслеживает эффективность каждого касания, выявляет лучшие паттерны и обучает систему</div>
+      <ul>
+        <li>Трекинг открытий, кликов, откликов</li>
+        <li>Выявление «горячих» контактов</li>
+        <li>Рекомендации по частоте касаний</li>
+        <li>Еженедельный отчёт для руководителя</li>
+        <li>Прогноз конверсии по сегментам</li>
+      </ul>
+    </div>
+
+    <div class="agent-card reveal">
+      <div class="tag t-pink">Реактивация</div>
+      <h3>🔔 Агент «Будильник»</h3>
+      <div class="desc">Специализируется на возвращении «уснувших» контактов — тех, кто давно не выходил на связь</div>
+      <ul>
+        <li>Идентификация неактивных 30/60/90 дней</li>
+        <li>Спецпредложения для возвращения</li>
+        <li>«Вы искали сиделку — у нас появились новые анкеты»</li>
+        <li>Цепочки прогрева из 3-5 касаний</li>
+        <li>Перевод в «архив» при нулевом отклике</li>
+      </ul>
+    </div>
+
+    <div class="agent-card reveal">
+      <div class="tag t-blue">Контроль</div>
+      <h3>🛡️ Агент Качества</h3>
+      <div class="desc">Следит за качеством базы, отзывами, репутацией соискателей — чтобы предлагать только проверенных</div>
+      <ul>
+        <li>Проверка актуальности анкет</li>
+        <li>Сбор и анализ отзывов клиентов</li>
+        <li>Рейтинг надёжности соискателей</li>
+        <li>Автоматическое обновление статусов</li>
+        <li>Алерты при негативных сигналах</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOUCHPOINTS -->
+<section id="touchpoints">
+  <div class="reveal">
+    <div class="section-label">Сценарий</div>
+    <div class="section-title">Путь контакта: от «спящего» до заявки</div>
+    <div class="section-desc">Пример автоматической цепочки касаний для клиента, искавшего няню</div>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="day">День 1</div>
+      <h4>📩 Персональная подборка</h4>
+      <p>«Ирина Петровна, добрый день! У нас появились 3 новые няни в вашем районе Бутово с опытом от 5 лет. Хотите посмотреть анкеты?»</p>
+    </div>
+    <div class="timeline-item">
+      <div class="day">День 3</div>
+      <h4>💡 Полезный контент</h4>
+      <p>«5 вопросов, которые стоит задать няне на собеседовании» — полезная статья, формирующая экспертность агентства</p>
+    </div>
+    <div class="timeline-item">
+      <div class="day">День 7</div>
+      <h4>⭐ Социальное доказательство</h4>
+      <p>«Мария из Бутово нашла няню через нас за 3 дня — вот её отзыв. Для вас тоже подобрали кандидатов»</p>
+    </div>
+    <div class="timeline-item">
+      <div class="day">День 10</div>
+      <h4>🎁 Спецпредложение</h4>
+      <p>«Только до конца недели — первая встреча с няней бесплатно. Забронировать для вас?»</p>
+    </div>
+    <div class="timeline-item">
+      <div class="day">День 14</div>
+      <h4>📞 Тёплый звонок</h4>
+      <p>Система передаёт менеджеру: «Ирина Петровна открыла 3 из 4 сообщений, кликнула на анкету. Рекомендация: позвонить.»</p>
+    </div>
+    <div class="timeline-item">
+      <div class="day">Результат</div>
+      <h4>🤝 Конверсия в заявку</h4>
+      <p>Клиент уже прогрет — менеджер не продаёт вхолодную, а закрывает готовый запрос. Конверсия ×3 по сравнению с холодным звонком.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE DEMO -->
+<section id="demo">
+  <div class="reveal">
+    <div class="section-label">Интерактивная демонстрация</div>
+    <div class="section-title">Как это выглядит в действии</div>
+    <div class="section-desc">Нажмите кнопку, чтобы увидеть симуляцию работы агента</div>
+  </div>
+
+  <div class="demo-container reveal">
+    <div class="demo-header">
+      <h3>🤖 Лог AI-Агента — реальный поток</h3>
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-filter="all">Все</button>
+        <button class="demo-tab" data-filter="match">Матчинг</button>
+        <button class="demo-tab" data-filter="msg">Сообщения</button>
+        <button class="demo-tab" data-filter="alert">Алерты</button>
+      </div>
+    </div>
+    <div class="demo-feed" id="demoFeed"></div>
+    <button class="demo-btn" id="demoBtn" onclick="runDemo()">
+      ▶ Запустить симуляцию
+    </button>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="reveal">
+    <div class="section-label">Прогноз</div>
+    <div class="section-title">Ожидаемые результаты за 3 месяца</div>
+    <div class="section-desc">Консервативная оценка при базе 6 000 контактов</div>
+  </div>
+
+  <div class="metrics-grid reveal">
+    <div class="metric-card">
+      <div class="big g">×4</div>
+      <div class="metric-label">Рост касаний с базой</div>
+      <div class="metric-sub">с ~200 до ~800 в неделю</div>
+    </div>
+    <div class="metric-card">
+      <div class="big a">+35%</div>
+      <div class="metric-label">Реактивация спящих</div>
+      <div class="metric-sub">~700 контактов вернутся в воронку</div>
+    </div>
+    <div class="metric-card">
+      <div class="big o">×2.5</div>
+      <div class="metric-label">Рост входящих заявок</div>
+      <div class="metric-sub">автоматический прогрев → лиды</div>
+    </div>
+    <div class="metric-card">
+      <div class="big p">-60%</div>
+      <div class="metric-label">Нагрузка на менеджера</div>
+      <div class="metric-sub">ручная работа → AI-автоматизация</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="cta">
+  <h2>Готовы активировать<br>вашу базу?</h2>
+  <p>Первый результат — через 2 недели после старта</p>
+  <button class="cta-btn" onclick="alert('Свяжитесь для обсуждения деталей внедрения!')">
+    Обсудить запуск →
+  </button>
+</div>
+
+<script>
+// === COUNTER ANIMATION ===
+function animateCounter(el, target, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  function tick() {
+    start += step;
+    if (start >= target) { el.textContent = target.toLocaleString('ru-RU'); return; }
+    el.textContent = Math.floor(start).toLocaleString('ru-RU');
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+const observer1 = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(document.getElementById('counter1'), 2500, 1500);
+      animateCounter(document.getElementById('counter2'), 3200, 1500);
+      animateCounter(document.getElementById('counter3'), 3000, 1500);
+      observer1.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+observer1.observe(document.querySelector('.hero-stats'));
+
+// === SCROLL REVEAL ===
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// iOS Safari safety net — если за 1.5s элементы не показались, показываем всё принудительно.
+// Также делаем visible всё что уже в видимой области (на случай если observer не успел).
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add('visible');
+    }
+  });
+}, 300);
+setTimeout(() => {
+  document.documentElement.classList.add('force-visible');
+}, 2500);
+
+// === NAV DOTS ===
+const sections = ['hero','problem','flow','agents','touchpoints','demo','metrics'];
+const dots = document.querySelectorAll('.nav-dot');
+
+dots.forEach(d => {
+  d.addEventListener('click', () => {
+    document.getElementById(d.dataset.section).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+const secObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      dots.forEach(d => d.classList.toggle('active', d.dataset.section === e.target.id));
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) secObs.observe(el);
+});
+
+// === DEMO SIMULATION ===
+const demoMessages = [
+  { type:'match', avatar:'bot', name:'Агент Матчинг', text:'🔍 Сканирую базу… найдено <span class="highlight">47 новых совпадений</span> клиент↔соискатель' },
+  { type:'match', avatar:'bot', name:'Агент Матчинг', text:'Клиент #1284 (Бутово, няня 5+ лет) → <span class="highlight">3 кандидата с совпадением 92-97%</span>' },
+  { type:'msg', avatar:'bot', name:'Агент Касаний', text:'📩 Отправлено 23 персональных подборки в WhatsApp. Время: 10:15 — пик открытий.' },
+  { type:'alert', avatar:'bot', name:'Агент Аналитика', text:'🔥 <span class="highlight">Горячий лид!</span> Клиент #892 открыл 3 анкеты за 5 минут. Передаю менеджеру Елене.' },
+  { type:'msg', avatar:'client', name:'Ирина Петровна', text:'Добрый день! Да, мне интересна няня Анна Сергеевна. Можно организовать встречу?' },
+  { type:'msg', avatar:'bot', name:'Агент Касаний', text:'✅ Автоответ: «Ирина Петровна, отлично! Менеджер свяжется с вами в течение 30 минут для организации встречи.»' },
+  { type:'match', avatar:'bot', name:'Агент Будильник', text:'😴→😊 Реактивация: <span class="highlight">12 спящих контактов</span> получили цепочку прогрева. 4 уже открыли.' },
+  { type:'alert', avatar:'bot', name:'Агент Качества', text:'⭐ Новый отзыв: сиделка Марина К. — рейтинг 4.9. Автоматически поднята в выдаче.' },
+  { type:'msg', avatar:'worker', name:'Анна С. (соискатель)', text:'Здравствуйте, я увидела ваше сообщение. Да, я готова к работе в районе Бутово.' },
+  { type:'alert', avatar:'bot', name:'Агент Аналитика', text:'📊 Итог дня: <span class="highlight">47 касаний → 8 откликов → 3 заявки</span>. Конверсия 6.3% (было 1.8%).' },
+];
+
+let demoIndex = 0;
+let demoRunning = false;
+
+function runDemo() {
+  const feed = document.getElementById('demoFeed');
+  const btn = document.getElementById('demoBtn');
+  if (demoRunning) return;
+
+  if (demoIndex >= demoMessages.length) {
+    demoIndex = 0;
+    feed.innerHTML = '';
+  }
+
+  demoRunning = true;
+  btn.disabled = true;
+  btn.textContent = '⏳ Агенты работают...';
+
+  function addNext() {
+    if (demoIndex >= demoMessages.length) {
+      demoRunning = false;
+      btn.disabled = false;
+      btn.textContent = '🔄 Запустить заново';
+      return;
+    }
+    const m = demoMessages[demoIndex];
+    const el = document.createElement('div');
+    el.className = 'demo-msg';
+    el.dataset.type = m.type;
+    el.innerHTML = `
+      <div class="demo-avatar ${m.avatar}">
+        ${m.avatar === 'bot' ? '🤖' : m.avatar === 'client' ? '👩' : '👩‍💼'}
+      </div>
+      <div class="demo-msg-content">
+        <div class="demo-msg-name">${m.name} <span class="time">${new Date().toLocaleTimeString('ru-RU', {hour:'2-digit',minute:'2-digit'})}</span></div>
+        <div class="demo-msg-text">${m.text}</div>
+      </div>
+    `;
+
+    // Check active filter
+    const activeFilter = document.querySelector('.demo-tab.active').dataset.filter;
+    if (activeFilter !== 'all' && m.type !== activeFilter) {
+      el.style.display = 'none';
+    }
+
+    feed.appendChild(el);
+    feed.scrollTop = feed.scrollHeight;
+    demoIndex++;
+    setTimeout(addNext, 1200 + Math.random() * 800);
+  }
+  addNext();
+}
+
+// Demo tabs
+document.querySelectorAll('.demo-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.demo-msg').forEach(msg => {
+      msg.style.display = (filter === 'all' || msg.dataset.type === filter) ? 'flex' : 'none';
+    });
+  });
+});
+</script>
+
+</body>
+</html>
